@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import mimetypes
 import random
 import re
 import sqlite3
@@ -14,42 +15,39 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 ROOT_DIR = Path(__file__).resolve().parent
+STATIC_DIR = ROOT_DIR / "static"
 DB_PATH = ROOT_DIR / "jyruka.db"
 INDEX_PATH = ROOT_DIR / "index.html"
 
 SEED_DISHES = [
-    (
-        "jollof",
-        "Smoky Party Jollof",
-        "Smoky",
-        3,
-        "Chilled Hibiscus & Ginger Zobo",
-        "Cooked over high heat in a seasoned cast-iron pot so the bottom caramelizes into prized smoky grains, folded with roasted plum tomatoes and scotch bonnet.",
-    ),
-    (
-        "suya",
-        "Suya Chicken Tacos",
-        "Spicy",
-        4,
-        "Tamarind Lime Fizz",
-        "Char-grilled chicken dusted in house-ground kuli-kuli peanut spice, ginger, and cayenne, finished with warm flatbread and herb crema.",
-    ),
-    (
-        "stew",
-        "One-Pot Peanut Stew",
-        "Comfort",
-        2,
-        "Spiced Pineapple Tepache",
-        "Rich roasted peanut and tomato broth simmered with sweet potatoes, crispy spiced chicken fry, and fragrant curry leaves.",
-    ),
-    (
-        "pancakes",
-        "Mango Coconut Pancakes",
-        "Sweet",
-        1,
-        "Iced Cardamom Cold Brew",
-        "Griddle-crisped coconut milk pancakes stacked high with caramelized mango compote, toasted coconut flakes, and fresh lime zest.",
-    ),
+    ("veg-biryani", "Veg Biryani", "Biryani & Rice", 2, "Mint Cucumber Raita", "Fragrant basmati rice slow-cooked with garden vegetables, saffron, and whole spices.", "/static/dishes/veg-biryani.jpg"),
+    ("chicken-biryani", "Chicken Biryani", "Biryani & Rice", 3, "Chilled Rose Lassi", "Aromatic dum-cooked basmati layered with spiced chicken, caramelized onions, and mint.", "/static/dishes/chicken-biryani.jpg"),
+    ("mutton-biryani", "Mutton Biryani", "Biryani & Rice", 4, "Spiced Buttermilk", "Tender slow-braised mutton folded into saffron basmati with roasted cashews.", "/static/dishes/mutton-biryani.jpg"),
+    ("keerai-rice", "Keerai Rice", "Biryani & Rice", 2, "Roasted Jeera Chaas", "Wholesome spinach-infused rice tempered with garlic, mustard seeds, and crunchy cashews.", "/static/dishes/keerai-rice.jpg"),
+    ("chicken-gravy", "Chicken Gravy", "Curries", 3, "Butter Naan & Lime Soda", "Rich, slow-simmered South Indian chicken curry finished with fresh coriander.", "/static/dishes/chicken-gravy.jpg"),
+    ("mutton-gravy", "Mutton Gravy", "Curries", 4, "Iced Tamarind Cooler", "Deeply spiced bone-in mutton simmered in roasted shallot and peppercorn masala.", "/static/dishes/mutton-gravy.jpg"),
+    ("veg-fried-rice", "Veg Fried Rice", "Biryani & Rice", 2, "Ginger Mint Fizz", "Wok-tossed basmati rice with crisp beans, carrots, sweet peas, and spring onions.", "/static/dishes/veg-fried-rice.jpg"),
+    ("chicken-fried-rice", "Chicken Fried Rice", "Biryani & Rice", 2, "Chilled Lemon Iced Tea", "Smoky wok-tossed rice with seared chicken strips, garden veggies, and toasted garlic.", "/static/dishes/chicken-fried-rice.jpg"),
+    ("plain-rice", "Plain Rice", "Biryani & Rice", 1, "Rasam Shot", "Steamed fluffy white rice, the classic companion to every curry and sambar.", "/static/dishes/plain-rice.jpg"),
+    ("sambar-rice", "Sambar Rice", "Biryani & Rice", 2, "Spiced Moru", "Comforting lentil-and-tamarind rice finished with curry leaves and ghee.", "/static/dishes/sambar-rice.jpg"),
+    ("curd-rice", "Curd Rice", "Biryani & Rice", 1, "Nannari Sharbat", "Cool, creamy yogurt rice tempered with mustard seeds and studded with pomegranate.", "/static/dishes/curd-rice.jpg"),
+    ("tomato-rice", "Tomato Rice", "Biryani & Rice", 3, "Sweet Mango Lassi", "Tangy spiced tomato rice cooked with curry leaves, cloves, and roasted peanuts.", "/static/dishes/tomato-rice.jpg"),
+    ("masala-dosa", "Masala Dosa", "Tiffin & Dosas", 2, "Madras Filter Coffee", "Golden crisp crepe filled with spiced potato masala, served with sambar and chutneys.", "/static/dishes/masala-dosa.jpg"),
+    ("plain-dosa", "Plain Dosa", "Tiffin & Dosas", 1, "Madras Filter Coffee", "Paper-thin, ghee-roasted fermented rice crepe with coconut chutney and sambar.", "/static/dishes/plain-dosa.jpg"),
+    ("uthappam", "Uthappam", "Tiffin & Dosas", 2, "Masala Chai", "Thick, pillowy rice-lentil pancake topped with sweet onions, tomatoes, and herbs.", "/static/dishes/uthappam.jpg"),
+    ("idly", "Idly", "Tiffin & Dosas", 1, "Madras Filter Coffee", "Steamed cloud-soft rice cakes served hot with trio chutneys and piping sambar.", "/static/dishes/idly.jpg"),
+    ("vada", "Vada", "Tiffin & Dosas", 2, "Ginger Tea", "Crispy golden lentil doughnuts with a fluffy center, paired with coconut chutney.", "/static/dishes/vada.jpg"),
+    ("pongal", "Pongal", "Tiffin & Dosas", 1, "Madras Filter Coffee", "Velvety ghee-kissed rice and moong dal tempered with black pepper, cumin, and cashews.", "/static/dishes/pongal.jpg"),
+    ("chappathi", "Chappathi", "Tiffin & Dosas", 1, "Sweet Lassi", "Soft, blistered whole-wheat flatbreads cooked fresh on the iron tawa.", "/static/dishes/chappathi.jpg"),
+    ("parotta", "Parotta", "Tiffin & Dosas", 1, "Sulaimani Black Tea", "Flaky, multi-layered griddled flatbread with crisp golden edges.", "/static/dishes/parotta.jpg"),
+    ("paneer-butter-masala", "Paneer Butter Masala", "Curries", 2, "Mango Lassi", "Pillowy cottage cheese cubes in a velvety tomato-cashew cream sauce.", "/static/dishes/paneer-butter-masala.jpg"),
+    ("paneer-tikka-masala", "Paneer Tikka Masala", "Curries", 3, "Mint Chaas", "Char-grilled spiced paneer simmered with bell peppers in smoky masala gravy.", "/static/dishes/paneer-tikka-masala.jpg"),
+    ("mixed-veg-curry", "Mixed Vegetable Curry", "Curries", 2, "Fresh Lime Soda", "Seasonal vegetables cooked in a fragrant coconut and roasted-spice gravy.", "/static/dishes/mixed-veg-curry.jpg"),
+    ("dal-tadka", "Dal Tadka", "Curries", 2, "Jeera Buttermilk", "Slow-simmered yellow lentils finished with sizzling garlic, cumin, and mustard tempering.", "/static/dishes/dal-tadka.jpg"),
+    ("gobi-manchurian", "Gobi Manchurian", "Starters", 3, "Chilled Lychee Cooler", "Crispy cauliflower florets tossed in a tangy garlic-soy chili glaze.", "/static/dishes/gobi-manchurian.jpg"),
+    ("french-fries", "French Fries", "Starters", 1, "Classic Cold Brew", "Golden, crisp-cut potato fries served hot with house tomato dip.", "/static/dishes/french-fries.jpg"),
+    ("chilli-chicken", "Chilli Chicken", "Starters", 4, "Pineapple Ginger Fizz", "Wok-seared crispy chicken tossed with green chilies, bell peppers, and scallions.", "/static/dishes/chilli-chicken.jpg"),
+    ("fish-fry", "Fish Fry", "Starters", 4, "Kokum Soda", "Pan-seared masala-crusted fish steak served on banana leaf with onion rings and lemon.", "/static/dishes/fish-fry.jpg"),
 ]
 
 
@@ -68,7 +66,7 @@ def get_conn():
 
 
 def init_db() -> None:
-    """Initialize SQLite tables and seed menu dishes if empty."""
+    """Initialize SQLite tables and ensure all 28 menu dishes are seeded."""
     with get_conn() as conn:
         conn.executescript(
             """
@@ -79,6 +77,7 @@ def init_db() -> None:
                 spice INTEGER NOT NULL,
                 pairing TEXT NOT NULL,
                 notes TEXT NOT NULL,
+                image TEXT NOT NULL DEFAULT '',
                 likes_count INTEGER NOT NULL DEFAULT 0
             );
 
@@ -100,13 +99,25 @@ def init_db() -> None:
             );
             """
         )
-        for row in SEED_DISHES:
+        # Migrate older dishes table if 'image' column wasn't present
+        cols = [r["name"] for r in conn.execute("PRAGMA table_info(dishes)").fetchall()]
+        if "image" not in cols:
+            conn.execute("ALTER TABLE dishes ADD COLUMN image TEXT NOT NULL DEFAULT ''")
+
+        # Refresh seed dishes to match the 28-dish menu while preserving existing likes
+        seed_ids = {row[0] for row in SEED_DISHES}
+        existing_likes = {
+            r["id"]: r["likes_count"]
+            for r in conn.execute("SELECT id, likes_count FROM dishes").fetchall()
+        }
+        conn.execute("DELETE FROM dishes")
+        for dish_id, title, cat, spice, pairing, notes, image in SEED_DISHES:
             conn.execute(
                 """
-                INSERT OR IGNORE INTO dishes (id, title, category, spice, pairing, notes)
-                VALUES (?, ?, ?, ?, ?, ?)
+                INSERT INTO dishes (id, title, category, spice, pairing, notes, image, likes_count)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                row,
+                (dish_id, title, cat, spice, pairing, notes, image, existing_likes.get(dish_id, 0)),
             )
 
 
@@ -160,6 +171,22 @@ class JyrukaHandler(BaseHTTPRequestHandler):
             self.wfile.write(data)
             return
 
+        if path.startswith("/static/"):
+            rel = path[len("/static/"):]
+            target = (STATIC_DIR / rel).resolve()
+            if not str(target).startswith(str(STATIC_DIR.resolve())) or not target.is_file():
+                self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+                return
+            mime, _ = mimetypes.guess_type(str(target))
+            data = target.read_bytes()
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", mime or "application/octet-stream")
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.end_headers()
+            self.wfile.write(data)
+            return
+
         if path == "/api/health":
             self._send_json(HTTPStatus.OK, {"ok": True, "kitchen": "open"})
             return
@@ -167,7 +194,7 @@ class JyrukaHandler(BaseHTTPRequestHandler):
         if path == "/api/dishes":
             with get_conn() as conn:
                 rows = conn.execute(
-                    "SELECT id, title, category, spice, pairing, notes, likes_count FROM dishes"
+                    "SELECT id, title, category, spice, pairing, notes, image, likes_count FROM dishes"
                 ).fetchall()
             self._send_json(HTTPStatus.OK, {"dishes": [dict(r) for r in rows]})
             return
