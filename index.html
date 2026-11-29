@@ -1391,9 +1391,16 @@
       favButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           const id = btn.getAttribute('data-fav');
-          favorites = favorites.includes(id) ? favorites.filter(function (i) { return i !== id; }) : favorites.concat(id);
+          const wasSaved = favorites.includes(id);
+          favorites = wasSaved ? favorites.filter(function (i) { return i !== id; }) : favorites.concat(id);
           localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
           syncFavs();
+
+          fetch('/api/dishes/' + encodeURIComponent(id) + '/like', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: wasSaved ? 'unlike' : 'like' })
+          }).catch(function () { /* offline/static fallback */ });
         });
       });
 
@@ -1502,7 +1509,7 @@
       bookingDateInput.min = todayISO;
       bookingDateInput.value = todayISO;
 
-      bookingForm.addEventListener('submit', function (e) {
+      bookingForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const name = document.getElementById('guestName').value.trim();
         const dateVal = bookingDateInput.value;
@@ -1510,7 +1517,27 @@
         const note = dishNoteInput.value.trim();
         if (!name || !dateVal) return;
 
-        document.getElementById('passCode').textContent = 'JYR-' + Math.floor(100 + Math.random() * 899);
+        let bookingCode = 'JYR-' + Math.floor(100 + Math.random() * 899);
+        try {
+          const res = await fetch('/api/reservations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              guest_name: name,
+              booking_date: dateVal,
+              guests: guests,
+              dish_note: note
+            })
+          });
+          if (res.ok) {
+            const payload = await res.json();
+            if (payload.reservation && payload.reservation.booking_code) {
+              bookingCode = payload.reservation.booking_code;
+            }
+          }
+        } catch (err) { /* static file fallback */ }
+
+        document.getElementById('passCode').textContent = bookingCode;
         document.getElementById('passName').textContent = name;
         document.getElementById('passGuests').textContent = guests;
         document.getElementById('passDate').textContent = new Date(dateVal + 'T12:00:00').toLocaleDateString(undefined, {
@@ -1533,12 +1560,24 @@
 
       const newsletterForm = document.getElementById('newsletterForm');
       const newsletterConfirm = document.getElementById('newsletterConfirm');
-      newsletterForm.addEventListener('submit', function (e) {
+      newsletterForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const name = document.getElementById('newsName').value.trim();
         const email = document.getElementById('newsEmail').value.trim();
         if (!name || !email) return;
-        newsletterConfirm.textContent = 'You’re on the list, ' + name + '! Watch ' + email + ' for our next supper club.';
+
+        let msg = 'You’re on the list, ' + name + '! Watch ' + email + ' for our next supper club.';
+        try {
+          const res = await fetch('/api/newsletter', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name, email: email })
+          });
+          const payload = await res.json();
+          if (payload && payload.message) msg = payload.message;
+        } catch (err) { /* static file fallback */ }
+
+        newsletterConfirm.textContent = msg;
         newsletterConfirm.classList.add('is-visible');
         newsletterForm.reset();
       });
