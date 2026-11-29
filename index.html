@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jyruka — Food Is a Love Language</title>
+  <meta name="description" content="Jyruka is a warm, fire-kissed neighborhood kitchen serving smoky jollof, spiced suya, one-pot comfort stews, and sweet seasonal plates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      /* Core Brand Palette */
+      --cream: #fdf6e3;
+      --butter: #f6dc8f;
+      --leaf: #4a8a36;
+      --tomato: #d6402f;
+      --espresso: #261a14;
+      --ink: #1a1614;
+
+      /* Semantic Light Mode Tokens */
+      --bg-page: #fdf6e3;
+      --bg-surface: #fffaf0;
+      --bg-surface-alt: #f7eed6;
+      --bg-nav: rgba(253, 246, 227, 0.92);
+      --text-primary: #1a1614;
+      --text-secondary: #4e4139;
+      --text-muted: #6f5f55;
+      --border-ink: #1a1614;
+      --border-subtle: rgba(26, 22, 20, 0.14);
+      --shadow-tactile: 0 4px 0 #1a1614;
+      --shadow-tactile-sm: 0 3px 0 #1a1614;
+      --shadow-card: 0 10px 28px rgba(38, 26, 20, 0.08);
+
+      /* Section-specific surfaces (Light Mode) */
+      --about-bg: #f6dc8f;
+      --about-text: #1a1614;
+      --about-polaroid: #fffdf7;
+      --book-bg: #261a14;
+      --book-card-bg: #fdf6e3;
+      --book-card-text: #1a1614;
+      --newsletter-bg: #4a8a36;
+      --newsletter-card-bg: #fdf6e3;
+      --newsletter-card-text: #1a1614;
+      --footer-bg: #4a8a36;
+      --footer-wordmark: #f6dc8f;
+      --marquee-bg: #261a14;
+      --marquee-text: #fdf6e3;
+
+      /* Typography */
+      --font-display: 'Anton', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      --font-body: 'Lora', Georgia, Cambria, 'Times New Roman', serif;
+
+      /* Layout & Radii */
+      --container-max: 1140px;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Candlelight Dark Mode */
+    [data-theme="dark"] {
+      --bg-page: #15100d;
+      --bg-surface: #211813;
+      --bg-surface-alt: #2b1f18;
+      --bg-nav: rgba(21, 16, 13, 0.92);
+      --text-primary: #f7eed8;
+      --text-secondary: #d7c7af;
+      --text-muted: #b19e88;
+      --border-ink: #e5c365;
+      --border-subtle: rgba(247, 238, 216, 0.16);
+      --shadow-tactile: 0 4px 0 #090605;
+      --shadow-tactile-sm: 0 3px 0 #090605;
+      --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.45);
+
+      --tomato: #e25644;
+      --butter: #e5c365;
+      --leaf: #5da346;
+
+      --about-bg: #261c14;
+      --about-text: #f7eed8;
+      --about-polaroid: #2e2219;
+      --book-bg: #110c0a;
+      --book-card-bg: #211813;
+      --book-card-text: #f7eed8;
+      --newsletter-bg: #243b1e;
+      --newsletter-card-bg: #1c1410;
+      --newsletter-card-text: #f7eed8;
+      --footer-bg: #243b1e;
+      --footer-wordmark: #e5c365;
+      --marquee-bg: #2a1e17;
+      --marquee-text: #e5c365;
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition-med), color var(--transition-med);
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--tomato);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    .display-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+
+    /* Tactile Pill Buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid #1a1614;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.1;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #1a1614;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+      user-select: none;
+    }
+
+    [data-theme="dark"] .pill-btn {
+      border-color: rgba(247, 238, 216, 0.32);
+      box-shadow: 0 3px 0 #070504;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #1a1614;
+    }
+
+    [data-theme="dark"] .pill-btn:hover {
+      box-shadow: 0 5px 0 #070504;
+    }
+
+    .pill-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #1a1614;
+    }
+
+    .pill-btn--tomato {
+      background-color: var(--tomato);
+      color: #fffaf0;
+    }
+
+    .pill-btn--butter {
+      background-color: var(--butter);
+      color: #1a1614;
+    }
+
+    .pill-btn--leaf {
+      background-color: var(--leaf);
+      color: #fffaf0;
+    }
+
+    .pill-btn--ghost {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       1. STICKY TOP NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border-subtle);
+      transition: background-color var(--transition-med), border-color var(--transition-med);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 70px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-mark__text {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .brand-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .brand-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid #1a1614;
+      display: block;
+    }
+
+    [data-theme="dark"] .brand-dots span {
+      border-color: rgba(247, 238, 216, 0.45);
+    }
+
+    .brand-dots .dot-red { background-color: var(--tomato); }
+    .brand-dots .dot-yellow { background-color: var(--butter); }
+    .brand-dots .dot-green { background-color: var(--leaf); }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .nav-desktop .pill-btn {
+      padding: 0.52rem 1.05rem;
+      font-size: 0.88rem;
+    }
+
+    .nav-utilities {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .candle-toggle {
+      padding: 0.5rem 0.95rem;
+      font-size: 0.85rem;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .candle-toggle__icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #1a1614;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: 0 2px 0 #1a1614;
+    }
+
+    [data-theme="dark"] .hamburger-btn {
+      border-color: rgba(247, 238, 216, 0.32);
+      box-shadow: 0 2px 0 #070504;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      border-top: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      padding: 1.1rem 1.25rem 1.4rem;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .mobile-drawer__links .pill-btn {
+      width: 100%;
+    }
+
+    @media (min-width: 820px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .hamburger-btn,
+      .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       2. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-top: 2.25rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      padding-bottom: 3rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--leaf);
+      box-shadow: 0 0 0 0 rgba(74, 138, 54, 0.55);
+      animation: pulse-dot 2.2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(74, 138, 54, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(74, 138, 54, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 138, 54, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(3.3rem, 9.5vw, 6.2rem);
+      color: var(--text-primary);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-title__accent {
+      color: var(--tomato);
+      display: inline-block;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 2.2vw, 1.24rem);
+      color: var(--text-secondary);
+      max-width: 34ch;
+      margin: 0 0 1.7rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-cta {
+      padding: 0.92rem 1.75rem;
+      font-size: 1.02rem;
+    }
+
+    .hero-visual-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem 0.5rem;
+    }
+
+    .hero-plate-frame {
+      position: relative;
+      width: min(82vw, 390px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background-color: var(--butter);
+      padding: 14px;
+      border: 3px solid #1a1614;
+      box-shadow: 0 10px 0 #1a1614;
+      transition: transform var(--transition-med);
+    }
+
+    [data-theme="dark"] .hero-plate-frame {
+      border-color: rgba(247, 238, 216, 0.4);
+      box-shadow: 0 10px 0 #070504;
+    }
+
+    .hero-plate-frame:hover {
+      transform: rotate(-1.5deg) scale(1.015);
+    }
+
+    .hero-plate-svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #1a1614;
+      background: #261a14;
+    }
+
+    .hero-stamp {
+      position: absolute;
+      top: -12px;
+      right: -4px;
+      width: 118px;
+      height: 118px;
+      pointer-events: none;
+      animation: spin-slow 24s linear infinite;
+    }
+
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (min-width: 860px) {
+      .hero {
+        padding-top: 3.5rem;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3rem;
+        padding-bottom: 4rem;
+      }
+      .hero-stamp {
+        top: -18px;
+        right: -18px;
+        width: 134px;
+        height: 134px;
+      }
+    }
+
+    /* Marquee Ribbon */
+    .marquee-ribbon {
+      background-color: var(--marquee-bg);
+      color: var(--marquee-text);
+      border-top: 2px solid #1a1614;
+      border-bottom: 2px solid #1a1614;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.72rem 0;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      animation: marquee-scroll 26s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee-ribbon:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       3. INTERACTIVE MENU SECTION
+       ========================================================================== */
+    .menu-section {
+      padding: 4.5rem 0 5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tomato);
+      margin: 0 0 0.45rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 6vw, 3.85rem);
+      color: var(--text-primary);
+    }
+
+    .menu-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .filter-pill {
+      padding: 0.48rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-ink);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .filter-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--tomato);
+      color: #fffaf0;
+      border-color: #1a1614;
+      box-shadow: 0 2px 0 #1a1614;
+    }
+
+    .saved-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--butter);
+      color: #1a1614;
+      border: 1.5px solid #1a1614;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+
+    @media (min-width: 720px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dish-card {
+      background-color: var(--bg-surface);
+      border: 2px solid #1a1614;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition-med), box-shadow var(--transition-med);
+    }
+
+    [data-theme="dark"] .dish-card {
+      border-color: rgba(247, 238, 216, 0.25);
+    }
+
+    .dish-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .dish-card.is-hidden {
+      display: none;
+    }
+
+    .dish-art {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-bottom: 2px solid #1a1614;
+    }
+
+    [data-theme="dark"] .dish-art {
+      border-bottom-color: rgba(247, 238, 216, 0.2);
+    }
+
+    .dish-art svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dish-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 0.3rem 0.78rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border: 1.5px solid #1a1614;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #1a1614;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .fav-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .fav-btn.is-saved {
+      background-color: var(--tomato);
+      color: #fffaf0;
+    }
+
+    .dish-body {
+      padding: 1.35rem 1.4rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.65rem;
+    }
+
+    .dish-title {
+      font-size: 1.75rem;
+      color: var(--text-primary);
+    }
+
+    .dish-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      flex: 1;
+    }
+
+    .dish-footer {
+      padding-top: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .dish-note-btn {
+      padding: 0.56rem 1.15rem;
+      font-size: 0.88rem;
+    }
+
+    .dish-spice-mini {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       4. ABOUT SECTION
+       ========================================================================== */
+    .about-section {
+      background-color: var(--about-bg);
+      color: var(--about-text);
+      padding: 4.5rem 0;
+      border-top: 2px solid #1a1614;
+      border-bottom: 2px solid #1a1614;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .about-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .polaroid-card {
+      background-color: var(--about-polaroid);
+      border: 2px solid #1a1614;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1rem 1.45rem;
+      box-shadow: 0 10px 0 rgba(26, 22, 20, 0.9);
+      transform: rotate(-2.2deg);
+      max-width: 380px;
+      margin-inline: auto;
+      transition: transform var(--transition-med);
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+
+    .polaroid-art {
+      border: 1.5px solid #1a1614;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.2;
+      background: #261a14;
+    }
+
+    .polaroid-caption {
+      margin: 0.95rem 0 0;
+      text-align: center;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--about-text);
+    }
+
+    .about-copy .section-eyebrow {
+      color: var(--tomato);
+    }
+
+    .about-copy .section-title {
+      color: var(--about-text);
+      margin-bottom: 1.25rem;
+    }
+
+    .about-copy p {
+      margin: 0 0 1.05rem;
+      font-size: 1.05rem;
+      max-width: 52ch;
+    }
+
+    .pull-quote {
+      margin: 1.4rem 0 0;
+      padding: 0.75rem 0 0.75rem 1.15rem;
+      border-left: 4px solid var(--tomato);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.12rem;
+    }
+
+    /* ==========================================================================
+       5. BOOK A TABLE SECTION
+       ========================================================================== */
+    .book-section {
+      background-color: var(--book-bg);
+      color: #fdf6e3;
+      padding: 4.75rem 0;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 840px) {
+      .book-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 3.5rem;
+      }
+    }
+
+    .book-title {
+      font-size: clamp(2.8rem, 6.5vw, 4.4rem);
+      color: #fdf6e3;
+      margin-bottom: 1rem;
+    }
+
+    .book-title span {
+      color: var(--tomato);
+    }
+
+    .book-lead {
+      color: rgba(253, 246, 227, 0.86);
+      font-size: 1.05rem;
+      margin: 0 0 1.5rem;
+      max-width: 42ch;
+    }
+
+    .hours-card {
+      display: inline-block;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background-color: rgba(253, 246, 227, 0.08);
+      border: 1.5px dashed rgba(246, 220, 143, 0.45);
+      font-size: 0.93rem;
+      color: #f6dc8f;
+    }
+
+    .hours-card strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: #fdf6e3;
+    }
+
+    .book-card {
+      background-color: var(--book-card-bg);
+      color: var(--book-card-text);
+      border: 2px solid #1a1614;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: 0 12px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 540px) {
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.38rem;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #1a1614;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.96rem;
+    }
+
+    [data-theme="dark"] .field input,
+    [data-theme="dark"] .field select {
+      border-color: rgba(247, 238, 216, 0.3);
+    }
+
+    .book-submit {
+      width: 100%;
+      padding: 0.92rem 1.4rem;
+      font-size: 1rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Perforated Table Pass Stub */
+    .table-pass {
+      position: relative;
+      background-color: #fffaf0;
+      color: #1a1614;
+      border: 2px solid #1a1614;
+      border-radius: 18px;
+      padding: 1.65rem 1.5rem;
+      background-image: radial-gradient(circle at 0 50%, #261a14 11px, transparent 11.5px),
+                        radial-gradient(circle at 100% 50%, #261a14 11px, transparent 11.5px);
+      background-position: left center, right center;
+      background-size: 12px 100%;
+      background-repeat: no-repeat;
+    }
+
+    [data-theme="dark"] .table-pass {
+      background-color: #2c211a;
+      color: #f7eed8;
+      border-color: rgba(247, 238, 216, 0.35);
+      background-image: radial-gradient(circle at 0 50%, #110c0a 11px, transparent 11.5px),
+                        radial-gradient(circle at 100% 50%, #110c0a 11px, transparent 11.5px);
+    }
+
+    .table-pass__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px dashed rgba(26, 22, 20, 0.25);
+      margin-bottom: 1.1rem;
+    }
+
+    [data-theme="dark"] .table-pass__top {
+      border-bottom-color: rgba(247, 238, 216, 0.25);
+    }
+
+    .table-pass__kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tomato);
+    }
+
+    .table-pass__code {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--butter);
+      color: #1a1614;
+      border: 1.5px solid #1a1614;
+    }
+
+    .table-pass__details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .table-pass__item span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.72;
+    }
+
+    .table-pass__item strong {
+      font-size: 1.02rem;
+    }
+
+    .table-pass__note {
+      grid-column: 1 / -1;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      background-color: rgba(74, 138, 54, 0.12);
+      font-size: 0.92rem;
+    }
+
+    /* ==========================================================================
+       6. NEWSLETTER SECTION
+       ========================================================================== */
+    .newsletter-section {
+      background-color: var(--newsletter-bg);
+      padding: 4.5rem 0 3.25rem;
+    }
+
+    .newsletter-card {
+      max-width: 720px;
+      margin-inline: auto;
+      background-color: var(--newsletter-card-bg);
+      color: var(--newsletter-card-text);
+      border: 2.5px dashed #1a1614;
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 12px 0 rgba(26, 22, 20, 0.22);
+    }
+
+    [data-theme="dark"] .newsletter-card {
+      border-color: rgba(247, 238, 216, 0.45);
+    }
+
+    .newsletter-card .section-title {
+      color: var(--newsletter-card-text);
+      margin-bottom: 0.65rem;
+    }
+
+    .newsletter-blurb {
+      max-width: 44ch;
+      margin: 0 auto 1.6rem;
+      color: var(--text-secondary);
+    }
+
+    .newsletter-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      max-width: 560px;
+      margin-inline: auto;
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #1a1614;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 640px) {
+      .newsletter-card {
+        padding: 2.75rem 2.5rem;
+      }
+      .newsletter-form {
+        grid-template-columns: 1fr 1.2fr auto;
+      }
+    }
+
+    .newsletter-confirm {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-pill);
+      background-color: rgba(74, 138, 54, 0.14);
+      font-weight: 600;
+      display: none;
+    }
+
+    .newsletter-confirm.is-visible {
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       7. GIANT EDITORIAL FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--footer-bg);
+      color: #fdf6e3;
+      padding-top: 1.5rem;
+      overflow: hidden;
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-display);
+      color: var(--footer-wordmark);
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 0.82;
+      font-size: clamp(4.8rem, 23vw, 20rem);
+      letter-spacing: 0.01em;
+      user-select: none;
+      margin: 0;
+      padding: 0 0.5rem;
+    }
+
+    .footer-bar {
+      border-top: 1.5px solid rgba(253, 246, 227, 0.25);
+      margin-top: 1.25rem;
+      padding: 1.15rem 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      border-bottom-color: var(--footer-wordmark);
+    }
+
+    /* ==========================================================================
+       KITCHEN NOTE TASTING MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(20, 14, 11, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 2.5px solid #1a1614;
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      position: relative;
+      animation: modal-pop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] .modal-panel {
+      border-color: rgba(247, 238, 216, 0.35);
+    }
+
+    @keyframes modal-pop {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid #1a1614;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tomato);
+      margin: 0 0 0.35rem;
+    }
+
+    .modal-title {
+      font-size: 2.15rem;
+      margin-bottom: 0.85rem;
+      padding-right: 2.2rem;
+    }
+
+    .modal-notes {
+      margin: 0 0 1.25rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-subtle);
+      margin-bottom: 1.35rem;
+    }
+
+    @media (min-width: 480px) {
+      .modal-meta {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .spice-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .spice-pip {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #1a1614;
+      background-color: transparent;
+    }
+
+    .spice-pip.is-hot {
+      background-color: var(--tomato);
+    }
+
+    .modal-reserve-btn {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. STICKY TOP NAVIGATION
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="Jyruka home">
+        <span class="brand-mark__text">JYRUKA</span>
+        <span class="brand-dots" aria-hidden="true">
+          <span class="dot-red"></span>
+          <span class="dot-yellow"></span>
+          <span class="dot-green"></span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#menu" class="pill-btn pill-btn--tomato">Dishes</a>
+        <a href="#about" class="pill-btn pill-btn--butter">Our story</a>
+        <a href="#book" class="pill-btn pill-btn--leaf">Book a table</a>
+      </nav>
+
+      <div class="nav-utilities">
+        <button type="button" id="themeToggle" class="pill-btn candle-toggle" aria-pressed="false" aria-label="Toggle Candlelight dark mode">
+          <span class="candle-toggle__icon" aria-hidden="true">🕯️</span>
+          <span id="themeToggleLabel">Candlelight</span>
+        </button>
+
+        <button type="button" id="menuToggle" class="hamburger-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
+      <div class="mobile-drawer__links">
+        <a href="#menu" class="pill-btn pill-btn--tomato">Dishes</a>
+        <a href="#about" class="pill-btn pill-btn--butter">Our story</a>
+        <a href="#book" class="pill-btn pill-btn--leaf">Book a table</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Kitchen Open · Serving Dinner</span>
+          </div>
+
+          <h1 class="display-title hero-title">
+            Food is a <span class="hero-title__accent">love language.</span>
+          </h1>
+
+          <p class="hero-tagline">
+            Wood-smoked party jollof, blistered suya skewers, and slow-simmered comfort bowls — cooked fresh from scratch every evening.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#book" class="pill-btn pill-btn--leaf hero-cta">Reserve a table</a>
+            <a href="#menu" class="pill-btn pill-btn--ghost">Explore tonight's dishes</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap">
+          <div class="hero-plate-frame">
+            <!-- Custom Inline SVG Culinary Artwork: Overhead Cast-Iron Jollof & Charred Herbs -->
+            <svg class="hero-plate-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated plate of smoky jollof rice, charred chicken, herbs, and lime">
+              <defs>
+                <radialGradient id="plateGrad" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#3d281e" />
+                  <stop offset="100%" stop-color="#1e130e" />
+                </radialGradient>
+                <radialGradient id="jollofGrad" cx="45%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#ea6432" />
+                  <stop offset="65%" stop-color="#c93a22" />
+                  <stop offset="100%" stop-color="#8b2012" />
+                </radialGradient>
+              </defs>
+              <rect width="400" height="400" fill="url(#plateGrad)" />
+              <!-- Ceramic rim -->
+              <circle cx="200" cy="200" r="168" fill="#f7eed8" stroke="#1a1614" stroke-width="5" />
+              <circle cx="200" cy="200" r="145" fill="#fffaf0" stroke="#e4d6b7" stroke-width="2" />
+              <!-- Smoky Jollof Mound -->
+              <circle cx="200" cy="204" r="118" fill="url(#jollofGrad)" />
+              <!-- Rice grain textures -->
+              <g fill="#f6dc8f" opacity="0.65">
+                <ellipse cx="150" cy="170" rx="6" ry="2.6" transform="rotate(25 150 170)" />
+                <ellipse cx="178" cy="145" rx="6" ry="2.5" transform="rotate(-18 178 145)" />
+                <ellipse cx="220" cy="158" rx="6" ry="2.5" transform="rotate(40 220 158)" />
+                <ellipse cx="248" cy="195" rx="6" ry="2.5" transform="rotate(-35 248 195)" />
+                <ellipse cx="165" cy="235" rx="6" ry="2.5" transform="rotate(15 165 235)" />
+                <ellipse cx="215" cy="252" rx="6" ry="2.5" transform="rotate(-22 215 252)" />
+                <ellipse cx="255" cy="235" rx="6" ry="2.5" transform="rotate(55 255 235)" />
+                <ellipse cx="132" cy="205" rx="6" ry="2.5" transform="rotate(-40 132 205)" />
+              </g>
+              <!-- Charred Suya Chicken Pieces -->
+              <g transform="rotate(-14 195 190)">
+                <rect x="135" y="160" width="90" height="44" rx="22" fill="#8f2d14" stroke="#261a14" stroke-width="3" />
+                <path d="M148 175 L165 188 M172 170 L189 188 M196 172 L212 187" stroke="#261a14" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <g transform="rotate(22 230 225)">
+                <rect x="180" y="205" width="84" height="40" rx="20" fill="#a23618" stroke="#261a14" stroke-width="3" />
+                <path d="M194 218 L208 232 M218 216 L232 232 M240 218 L252 231" stroke="#261a14" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <!-- Sweet Plantain Slices -->
+              <ellipse cx="132" cy="238" rx="18" ry="12" transform="rotate(-25 132 238)" fill="#f4b942" stroke="#7a3e0a" stroke-width="3" />
+              <ellipse cx="152" cy="264" rx="18" ry="12" transform="rotate(10 152 264)" fill="#f6dc8f" stroke="#7a3e0a" stroke-width="3" />
+              <!-- Lime Wedge -->
+              <path d="M262 140 A28 28 0 0 1 296 174 Z" fill="#4a8a36" stroke="#1a1614" stroke-width="2.5" />
+              <path d="M267 146 A21 21 0 0 1 290 169 Z" fill="#b7e27d" />
+              <!-- Fresh Herbs & Red Onion Rings -->
+              <circle cx="215" cy="142" r="14" fill="none" stroke="#b93e6d" stroke-width="4" />
+              <circle cx="176" cy="262" r="12" fill="none" stroke="#b93e6d" stroke-width="3.5" />
+              <path d="M196 196 Q208 175 224 185 Q214 205 196 196 Z" fill="#4a8a36" stroke="#1a1614" stroke-width="2" />
+              <path d="M160 152 Q170 134 184 146 Q172 162 160 152 Z" fill="#5da346" stroke="#1a1614" stroke-width="2" />
+              <path d="M236 254 Q252 242 258 260 Q242 270 236 254 Z" fill="#4a8a36" stroke="#1a1614" stroke-width="2" />
+            </svg>
+          </div>
+
+          <!-- Slowly Rotating Circular SVG Stamp Badge -->
+          <svg class="hero-stamp" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <path id="stampCircle" d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0" />
+            </defs>
+            <circle cx="70" cy="70" r="65" fill="#d6402f" stroke="#1a1614" stroke-width="3" />
+            <circle cx="70" cy="70" r="34" fill="#f6dc8f" stroke="#1a1614" stroke-width="2" />
+            <text fill="#fdf6e3" font-family="Anton, sans-serif" font-size="11.5" letter-spacing="2.2">
+              <textPath href="#stampCircle" startOffset="0%">
+                COOKED WITH FIRE &amp; LOVE · EST. 2026 ·
+              </textPath>
+            </text>
+            <text x="70" y="75" text-anchor="middle" font-size="22">🔥</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Infinite Horizontal Marquee Ribbon -->
+      <div class="marquee-ribbon" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-item">SMOKY JOLLOF • SPICED SUYA • WARM HOSPITALITY • FRESH COCONUT • WOOD-FIRE FLAVOR • SLOW-SIMMERED STEWS •</span>
+          <span class="marquee-item">SMOKY JOLLOF • SPICED SUYA • WARM HOSPITALITY • FRESH COCONUT • WOOD-FIRE FLAVOR • SLOW-SIMMERED STEWS •</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. INTERACTIVE MENU SECTION
+         ===================================================================== -->
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Tonight's Menu</p>
+            <h2 class="display-title section-title">Your next favourite.</h2>
+          </div>
+
+          <div class="menu-controls">
+            <div class="filter-pills" role="group" aria-label="Filter dishes by craving">
+              <button type="button" class="filter-pill is-active" data-filter="All">All</button>
+              <button type="button" class="filter-pill" data-filter="Smoky">Smoky</button>
+              <button type="button" class="filter-pill" data-filter="Spicy">Spicy</button>
+              <button type="button" class="filter-pill" data-filter="Comfort">Comfort</button>
+              <button type="button" class="filter-pill" data-filter="Sweet">Sweet</button>
+            </div>
+
+            <div class="saved-badge" aria-live="polite">
+              <span aria-hidden="true">❤️</span>
+              <span>Saved: <strong id="savedCount">0</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Dish 1: Smoky Party Jollof -->
+          <article class="dish-card" data-category="Smoky" data-dish-id="jollof">
+            <div class="dish-art">
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Smoky Party Jollof artwork">
+                <rect width="400" height="250" fill="#d6402f" />
+                <circle cx="330" cy="40" r="85" fill="#f6dc8f" opacity="0.22" />
+                <ellipse cx="200" cy="145" rx="125" ry="72" fill="#261a14" />
+                <ellipse cx="200" cy="136" rx="115" ry="64" fill="#fffaf0" stroke="#1a1614" stroke-width="3" />
+                <ellipse cx="200" cy="136" rx="92" ry="48" fill="#c93a22" />
+                <ellipse cx="170" cy="126" rx="22" ry="12" fill="#f4b942" stroke="#1a1614" stroke-width="2" />
+                <ellipse cx="232" cy="142" rx="22" ry="12" fill="#f6dc8f" stroke="#1a1614" stroke-width="2" />
+                <path d="M185 118 Q200 100 215 118 Q200 132 185 118 Z" fill="#4a8a36" stroke="#1a1614" stroke-width="2" />
+                <path d="M150 56 Q160 40 152 24 M200 50 Q210 34 202 18 M250 56 Q260 40 252 24" stroke="#fdf6e3" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.7" />
+              </svg>
+              <span class="dish-tag">Smoky</span>
+              <button type="button" class="fav-btn" data-fav="jollof" aria-pressed="false" aria-label="Save Smoky Party Jollof to favorites">♡</button>
+            </div>
+            <div class="dish-body">
+              <h3 class="display-title dish-title">Smoky Party Jollof</h3>
+              <p class="dish-desc">Wood-fired long-grain rice braised in charred tomato-pepper reduction with sweet plantain.</p>
+              <div class="dish-footer">
+                <span class="dish-spice-mini">Heat: 3/5</span>
+                <button type="button" class="pill-btn pill-btn--butter dish-note-btn" data-open-modal="jollof">Kitchen Note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 2: Suya Chicken Tacos -->
+          <article class="dish-card" data-category="Spicy" data-dish-id="suya">
+            <div class="dish-art">
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Suya Chicken Tacos artwork">
+                <rect width="400" height="250" fill="#261a14" />
+                <circle cx="80" cy="210" r="95" fill="#d6402f" opacity="0.28" />
+                <path d="M90 175 Q200 75 310 175 Z" fill="#f6dc8f" stroke="#1a1614" stroke-width="3" />
+                <path d="M120 155 Q200 95 280 155" fill="#9c2e16" stroke="#1a1614" stroke-width="2.5" />
+                <circle cx="165" cy="138" r="10" fill="#4a8a36" />
+                <circle cx="205" cy="128" r="11" fill="#d6402f" />
+                <circle cx="242" cy="142" r="9" fill="#4a8a36" />
+                <ellipse cx="200" cy="175" rx="125" ry="14" fill="#fffaf0" stroke="#1a1614" stroke-width="2.5" />
+              </svg>
+              <span class="dish-tag">Spicy</span>
+              <button type="button" class="fav-btn" data-fav="suya" aria-pressed="false" aria-label="Save Suya Chicken Tacos to favorites">♡</button>
+            </div>
+            <div class="dish-body">
+              <h3 class="display-title dish-title">Suya Chicken Tacos</h3>
+              <p class="dish-desc">Peanut-spiced grilled chicken tucked into warm flatbreads with pickled red onion and herb crema.</p>
+              <div class="dish-footer">
+                <span class="dish-spice-mini">Heat: 4/5</span>
+                <button type="button" class="pill-btn pill-btn--butter dish-note-btn" data-open-modal="suya">Kitchen Note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 3: One-Pot Peanut Stew -->
+          <article class="dish-card" data-category="Comfort" data-dish-id="stew">
+            <div class="dish-art">
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One-Pot Peanut Stew artwork">
+                <rect width="400" height="250" fill="#4a8a36" />
+                <circle cx="320" cy="190" r="80" fill="#f6dc8f" opacity="0.25" />
+                <ellipse cx="200" cy="140" rx="108" ry="66" fill="#1a1614" />
+                <ellipse cx="200" cy="132" rx="94" ry="54" fill="#d97b29" stroke="#fffaf0" stroke-width="4" />
+                <circle cx="172" cy="128" r="16" fill="#f4b942" />
+                <circle cx="224" cy="138" r="15" fill="#d6402f" />
+                <path d="M188 122 Q204 106 218 124 Q202 138 188 122 Z" fill="#4a8a36" stroke="#1a1614" stroke-width="2" />
+                <rect x="80" y="122" width="22" height="16" rx="8" fill="#1a1614" />
+                <rect x="298" y="122" width="22" height="16" rx="8" fill="#1a1614" />
+              </svg>
+              <span class="dish-tag">Comfort</span>
+              <button type="button" class="fav-btn" data-fav="stew" aria-pressed="false" aria-label="Save One-Pot Peanut Stew to favorites">♡</button>
+            </div>
+            <div class="dish-body">
+              <h3 class="display-title dish-title">One-Pot Peanut Stew</h3>
+              <p class="dish-desc">Velvety roasted groundnut broth simmered with sweet potato, greens, and fragrant ginger.</p>
+              <div class="dish-footer">
+                <span class="dish-spice-mini">Heat: 2/5</span>
+                <button type="button" class="pill-btn pill-btn--butter dish-note-btn" data-open-modal="stew">Kitchen Note</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Dish 4: Mango Coconut Pancakes -->
+          <article class="dish-card" data-category="Sweet" data-dish-id="pancakes">
+            <div class="dish-art">
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mango Coconut Pancakes artwork">
+                <rect width="400" height="250" fill="#f6dc8f" />
+                <circle cx="85" cy="55" r="70" fill="#d6402f" opacity="0.2" />
+                <ellipse cx="200" cy="182" rx="118" ry="28" fill="#fffaf0" stroke="#1a1614" stroke-width="3" />
+                <ellipse cx="200" cy="162" rx="82" ry="20" fill="#d98b38" stroke="#1a1614" stroke-width="2.5" />
+                <ellipse cx="200" cy="142" rx="80" ry="20" fill="#e5a04a" stroke="#1a1614" stroke-width="2.5" />
+                <ellipse cx="200" cy="122" rx="76" ry="19" fill="#f0b65b" stroke="#1a1614" stroke-width="2.5" />
+                <path d="M155 120 Q200 100 245 120 Q235 138 220 132 Q200 144 185 130 Q168 136 155 120 Z" fill="#fffaf0" />
+                <circle cx="182" cy="108" r="10" fill="#f49b24" />
+                <circle cx="215" cy="106" r="11" fill="#d6402f" />
+                <path d="M198 92 Q206 78 218 88 Q208 98 198 92 Z" fill="#4a8a36" />
+              </svg>
+              <span class="dish-tag">Sweet</span>
+              <button type="button" class="fav-btn" data-fav="pancakes" aria-pressed="false" aria-label="Save Mango Coconut Pancakes to favorites">♡</button>
+            </div>
+            <div class="dish-body">
+              <h3 class="display-title dish-title">Mango Coconut Pancakes</h3>
+              <p class="dish-desc">Fluffy toasted-coconut buttermilk stack layered with charred mango compote and lime zest.</p>
+              <div class="dish-footer">
+                <span class="dish-spice-mini">Heat: 1/5</span>
+                <button type="button" class="pill-btn pill-btn--butter dish-note-btn" data-open-modal="pancakes">Kitchen Note</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. ABOUT SECTION (Butter Yellow)
+         ===================================================================== -->
+    <section id="about" class="about-section">
+      <div class="container about-grid">
+        <div>
+          <figure class="polaroid-card">
+            <div class="polaroid-art">
+              <!-- Custom Inline SVG Polaroid Kitchen Illustration -->
+              <svg viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of Jyruka's warm open kitchen">
+                <rect width="320" height="340" fill="#261a14" />
+                <rect x="24" y="26" width="272" height="175" rx="14" fill="#3a281f" />
+                <!-- Hanging herbs & copper pan -->
+                <line x1="40" y1="54" x2="280" y2="54" stroke="#f6dc8f" stroke-width="4" />
+                <circle cx="95" cy="105" r="28" fill="#d6402f" stroke="#1a1614" stroke-width="3" />
+                <line x1="95" y1="54" x2="95" y2="77" stroke="#f6dc8f" stroke-width="3" />
+                <path d="M180 54 L172 95 M180 54 L188 95" stroke="#4a8a36" stroke-width="6" stroke-linecap="round" />
+                <path d="M235 54 L228 92 M235 54 L244 92" stroke="#5da346" stroke-width="6" stroke-linecap="round" />
+                <!-- Stove & Cast-Iron Pot -->
+                <rect x="0" y="218" width="320" height="122" fill="#4a8a36" />
+                <rect x="75" y="168" width="170" height="82" rx="16" fill="#1a1614" stroke="#fdf6e3" stroke-width="3" />
+                <ellipse cx="160" cy="168" rx="85" ry="14" fill="#d6402f" stroke="#fdf6e3" stroke-width="2.5" />
+                <path d="M125 130 Q135 110 125 90 M160 125 Q172 102 160 80 M195 130 Q205 110 195 90" stroke="#f6dc8f" stroke-width="4" stroke-linecap="round" fill="none" />
+                <!-- Wooden Spoon -->
+                <rect x="206" y="118" width="12" height="58" rx="6" transform="rotate(24 206 118)" fill="#f6dc8f" />
+              </svg>
+            </div>
+            <figcaption class="polaroid-caption">Sunday prep at the Jyruka stove — 5:30 PM</figcaption>
+          </figure>
+        </div>
+
+        <div class="about-copy">
+          <p class="section-eyebrow">A little about the kitchen</p>
+          <h2 class="display-title section-title">Hi, we're Jyruka. Come on in.</h2>
+          <p>
+            Jyruka started as a cramped apartment supper club with two cast-iron pots, a playlist of old-school soul, and a rule that nobody leaves without a second helping.
+          </p>
+          <p>
+            Today our dining room is bigger, but the rhythm is the same: slow-toasted spices, smoky open-flame finishes, and recipes that carry stories from West African kitchens straight to your table.
+          </p>
+          <blockquote class="pull-quote">
+            “Good food should feel like someone saved you the crispy corner piece on purpose.”
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. BOOK A TABLE SECTION (Dark Espresso)
+         ===================================================================== -->
+    <section id="book" class="book-section">
+      <div class="container book-grid">
+        <div>
+          <h2 class="display-title book-title">Book a table at <span>Jyruka.</span></h2>
+          <p class="book-lead">
+            Pull up a chair for dinner, late-night suya skewers, or Sunday comfort bowls. Walk-ins are always welcome at the counter.
+          </p>
+          <div class="hours-card">
+            <strong>Kitchen Hours</strong>
+            Tue – Thu: 5:00 PM – 10:30 PM<br />
+            Fri – Sun: 12:00 PM – 11:30 PM (Closed Mondays)
+          </div>
+        </div>
+
+        <div class="book-card">
+          <form id="bookingForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="guestName">Your Name</label>
+              <input type="text" id="guestName" name="guestName" placeholder="e.g. Maya Mensah" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="bookingDate">Date</label>
+                <input type="date" id="bookingDate" name="bookingDate" required />
+              </div>
+
+              <div class="field">
+                <label for="guestCount">Guests</label>
+                <select id="guestCount" name="guestCount">
+                  <option value="1 guest">1 guest</option>
+                  <option value="2 guests" selected>2 guests</option>
+                  <option value="3 guests">3 guests</option>
+                  <option value="4 guests">4 guests</option>
+                  <option value="5 guests">5 guests</option>
+                  <option value="6 guests">6 guests</option>
+                  <option value="7 guests">7 guests</option>
+                  <option value="8+ guests">8+ guests</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="dishNote">Dish or Special Request (Optional)</label>
+              <input type="text" id="dishNote" name="dishNote" placeholder="e.g. Smoky Party Jollof, corner booth..." />
+            </div>
+
+            <button type="submit" class="pill-btn pill-btn--tomato book-submit">Save my seat</button>
+          </form>
+
+          <!-- Perforated "Table Pass" Confirmation Stub -->
+          <div id="tablePass" class="table-pass" hidden aria-live="polite">
+            <div class="table-pass__top">
+              <div>
+                <div class="table-pass__kicker">Jyruka Table Pass</div>
+                <strong style="font-size: 1.15rem;">Seat Reserved</strong>
+              </div>
+              <span class="table-pass__code" id="passCode">JYR-402</span>
+            </div>
+
+            <div class="table-pass__details">
+              <div class="table-pass__item">
+                <span>Guest</span>
+                <strong id="passName">—</strong>
+              </div>
+              <div class="table-pass__item">
+                <span>Party Size</span>
+                <strong id="passGuests">—</strong>
+              </div>
+              <div class="table-pass__item">
+                <span>Date</span>
+                <strong id="passDate">—</strong>
+              </div>
+              <div class="table-pass__item">
+                <span>Status</span>
+                <strong>Confirmed</strong>
+              </div>
+              <div class="table-pass__note" id="passNoteWrap" hidden>
+                <strong>Kitchen Note:</strong> <span id="passNote"></span>
+              </div>
+            </div>
+
+            <button type="button" id="resetBookingBtn" class="pill-btn pill-btn--butter" style="width: 100%;">
+              Book another table
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. NEWSLETTER SECTION (Leaf Green)
+         ===================================================================== -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-card">
+          <h2 class="display-title section-title">A seat at my table.</h2>
+          <p class="newsletter-blurb">
+            Get first dibs on secret Sunday supper clubs, seasonal spice blends, and recipes straight from the Jyruka notebook.
+          </p>
+
+          <form id="newsletterForm" class="newsletter-form">
+            <label class="sr-only" for="newsName">Your name</label>
+            <input type="text" id="newsName" name="newsName" placeholder="First name" required />
+
+            <label class="sr-only" for="newsEmail">Email address</label>
+            <input type="email" id="newsEmail" name="newsEmail" placeholder="you@example.com" required />
+
+            <button type="submit" class="pill-btn pill-btn--butter">Save me a seat →</button>
+          </form>
+
+          <div id="newsletterConfirm" class="newsletter-confirm" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. GIANT EDITORIAL FOOTER (Leaf Green)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <p class="footer-wordmark" aria-hidden="true">JYRUKA</p>
+    <div class="container footer-bar">
+      <div class="footer-links">
+        <a href="#menu">Dishes</a>
+        <a href="#about">Our story</a>
+        <a href="#book">Book a table</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <span>© 2026 Jyruka</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       KITCHEN NOTE TASTING MODAL
+       ===================================================================== -->
+  <div id="kitchenModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+      <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Close tasting note">✕</button>
+      <p class="modal-kicker" id="modalCategory">Kitchen Note</p>
+      <h3 class="display-title modal-title" id="modalTitle">Dish Name</h3>
+      <p class="modal-notes" id="modalNotes"></p>
+
+      <div class="modal-meta">
+        <div>
+          <span class="meta-label">Spice Meter</span>
+          <div class="spice-meter" id="modalSpice" aria-label="Spice level"></div>
+        </div>
+        <div>
+          <span class="meta-label">Drink Pairing</span>
+          <strong id="modalPairing"></strong>
+        </div>
+      </div>
+
+      <button type="button" id="modalReserveBtn" class="pill-btn pill-btn--leaf modal-reserve-btn">
+        Reserve for this dish →
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+
+      // -------------------------------------------------------------------
+      // 1. Candlelight Dark Mode (persisted in localStorage)
+      // -------------------------------------------------------------------
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeToggleLabel');
+      const THEME_KEY = 'jyruka_theme';
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeLabel.textContent = isDark ? 'Daylight' : 'Candlelight';
+      }
+
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        applyTheme(savedTheme);
+      }
+
+      themeToggle.addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+
+      // -------------------------------------------------------------------
+      // 2. Mobile Navigation Drawer
+      // -------------------------------------------------------------------
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      function closeDrawer() {
+        mobileDrawer.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      menuToggle.addEventListener('click', function () {
+        const open = mobileDrawer.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      // -------------------------------------------------------------------
+      // 3. Menu Craving Filters & Saved Favorites (persisted in localStorage)
+      // -------------------------------------------------------------------
+      const filterButtons = document.querySelectorAll('.filter-pill');
+      const dishCards = document.querySelectorAll('.dish-card');
+      const favButtons = document.querySelectorAll('.fav-btn');
+      const savedCountEl = document.getElementById('savedCount');
+      const FAV_KEY = 'jyruka_favorites';
+
+      let favorites = [];
+      try {
+        const parsed = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+        if (Array.isArray(parsed)) favorites = parsed;
+      } catch (e) {
+        favorites = [];
+      }
+
+      function syncFavoritesUI() {
+        favButtons.forEach(function (btn) {
+          const id = btn.getAttribute('data-fav');
+          const saved = favorites.includes(id);
+          btn.classList.toggle('is-saved', saved);
+          btn.setAttribute('aria-pressed', String(saved));
+          btn.textContent = saved ? '♥' : '♡';
+        });
+        savedCountEl.textContent = String(favorites.length);
+      }
+
+      syncFavoritesUI();
+
+      favButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-fav');
+          if (favorites.includes(id)) {
+            favorites = favorites.filter(function (item) { return item !== id; });
+          } else {
+            favorites.push(id);
+          }
+          localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+          syncFavoritesUI();
+        });
+      });
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+
+          dishCards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            const show = filter === 'All' || cat === filter;
+            card.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 4. "Kitchen Note" Tasting Modal
+      // -------------------------------------------------------------------
+      const DISH_NOTES = {
+        jollof: {
+          title: 'Smoky Party Jollof',
+          category: 'Smoky · Chef’s Signature',
+          notes: 'Cooked over high heat in a seasoned cast-iron pot so the bottom caramelizes into prized smoky "party bottom" grains, folded with roasted plum tomatoes, scotch bonnet, and sweet fried plantain.',
+          spice: 3,
+          pairing: 'Chilled Hibiscus & Ginger Zobo'
+        },
+        suya: {
+          title: 'Suya Chicken Tacos',
+          category: 'Spicy · Open-Flame',
+          notes: 'Char-grilled chicken thighs dusted in house-ground kuli-kuli peanut spice, ginger, and cayenne, finished with crisp pickled red onions and cooling herb crema.',
+          spice: 4,
+          pairing: 'Tamarind Lime Fizz'
+        },
+        stew: {
+          title: 'One-Pot Peanut Stew',
+          category: 'Comfort · Slow-Simmered',
+          notes: 'Rich, silky roasted peanut and tomato broth simmered for two hours with sweet potatoes, braised collard greens, and warm aromatic thyme.',
+          spice: 2,
+          pairing: 'Spiced Pineapple Tepache'
+        },
+        pancakes: {
+          title: 'Mango Coconut Pancakes',
+          category: 'Sweet · Golden Stack',
+          notes: 'Griddle-crisped coconut milk pancakes stacked high with caramelized Alphonso mango compote, toasted coconut flakes, and fresh lime zest.',
+          spice: 1,
+          pairing: 'Iced Cardamom Cold Brew'
+        }
+      };
+
+      const modal = document.getElementById('kitchenModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalNotes = document.getElementById('modalNotes');
+      const modalSpice = document.getElementById('modalSpice');
+      const modalPairing = document.getElementById('modalPairing');
+      const modalReserveBtn = document.getElementById('modalReserveBtn');
+      const dishNoteInput = document.getElementById('dishNote');
+      let currentDishTitle = '';
+      let lastTriggerBtn = null;
+
+      function openModal(dishId, trigger) {
+        const data = DISH_NOTES[dishId];
+        if (!data) return;
+        lastTriggerBtn = trigger || null;
+        currentDishTitle = data.title;
+        modalCategory.textContent = data.category;
+        modalTitle.textContent = data.title;
+        modalNotes.textContent = data.notes;
+        modalPairing.textContent = data.pairing;
+
+        modalSpice.innerHTML = '';
+        modalSpice.setAttribute('aria-label', 'Spice level ' + data.spice + ' out of 5');
+        for (let i = 1; i <= 5; i++) {
+          const pip = document.createElement('span');
+          pip.className = 'spice-pip' + (i <= data.spice ? ' is-hot' : '');
+          modalSpice.appendChild(pip);
+        }
+
+        modal.hidden = false;
+        modal.classList.add('is-open');
+        modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.hidden = true;
+        if (lastTriggerBtn) lastTriggerBtn.focus();
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-open-modal'), btn);
+        });
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (modal.classList.contains('is-open')) closeModal();
+          if (mobileDrawer.classList.contains('is-open')) closeDrawer();
+        }
+      });
+
+      modalReserveBtn.addEventListener('click', function () {
+        closeModal();
+        dishNoteInput.value = 'Saving a seat for: ' + currentDishTitle;
+        document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function () {
+          document.getElementById('guestName').focus({ preventScroll: true });
+        }, 450);
+      });
+
+      // -------------------------------------------------------------------
+      // 5. Book a Table & Perforated "Table Pass" Stub
+      // -------------------------------------------------------------------
+      const bookingForm = document.getElementById('bookingForm');
+      const tablePass = document.getElementById('tablePass');
+      const bookingDateInput = document.getElementById('bookingDate');
+      const resetBookingBtn = document.getElementById('resetBookingBtn');
+
+      // Set sensible default date to today
+      const todayISO = new Date().toISOString().split('T')[0];
+      bookingDateInput.min = todayISO;
+      bookingDateInput.value = todayISO;
+
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        const dateVal = bookingDateInput.value;
+        const guests = document.getElementById('guestCount').value;
+        const note = dishNoteInput.value.trim();
+
+        if (!name || !dateVal) {
+          if (!name) document.getElementById('guestName').focus();
+          else bookingDateInput.focus();
+          return;
+        }
+
+        const formattedDate = new Date(dateVal + 'T12:00:00').toLocaleDateString(undefined, {
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        });
+        const codeNum = Math.floor(100 + Math.random() * 899);
+
+        document.getElementById('passCode').textContent = 'JYR-' + codeNum;
+        document.getElementById('passName').textContent = name;
+        document.getElementById('passGuests').textContent = guests;
+        document.getElementById('passDate').textContent = formattedDate;
+
+        const passNoteWrap = document.getElementById('passNoteWrap');
+        if (note) {
+          document.getElementById('passNote').textContent = note;
+          passNoteWrap.hidden = false;
+        } else {
+          passNoteWrap.hidden = true;
+        }
+
+        bookingForm.hidden = true;
+        tablePass.hidden = false;
+      });
+
+      resetBookingBtn.addEventListener('click', function () {
+        bookingForm.reset();
+        bookingDateInput.value = todayISO;
+        tablePass.hidden = true;
+        bookingForm.hidden = false;
+        document.getElementById('guestName').focus();
+      });
+
+      // -------------------------------------------------------------------
+      // 6. Newsletter Inline Confirmation
+      // -------------------------------------------------------------------
+      const newsletterForm = document.getElementById('newsletterForm');
+      const newsletterConfirm = document.getElementById('newsletterConfirm');
+
+      newsletterForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('newsName').value.trim();
+        const email = document.getElementById('newsEmail').value.trim();
+        if (!name || !email) return;
+
+        newsletterConfirm.textContent = 'You’re on the list, ' + name + '! Watch ' + email + ' for our next supper club.';
+        newsletterConfirm.classList.add('is-visible');
+        newsletterForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
